@@ -28,7 +28,8 @@ REDDIT_USER_AGENT: str | None = os.getenv("REDDIT_USER_AGENT")
 OPENAI_API_KEY: str | None = os.getenv("OPENAI_API_KEY")
 
 # GPT Model Configuration
-GPT_MODEL: str = "gpt-4o-mini"  # model
+GPT_MODEL: str = "gpt-6-luna"  # model (gpt-4o-mini retires 14 Jan 2027)
+GPT_REASONING_EFFORT: str = "none"  # Luna reasons by default; "none" keeps cheapest, mini-like behaviour
 GPT_TEMPERATURE: float = 0.7  # creativity level (thi is complicated curr 0.7 is working well but too high and you're not utilizing reddit data enough too low and you're trusting gpt too much)
 GPT_MAX_TOKENS: int = 500  # max tokens for response (500 should be sufficient for recommendations this is output length not input length)
 
@@ -73,6 +74,7 @@ async def get_recommendations(playlist_url: str) -> dict:
         f"  Top artists: {NUM_TOP_ARTISTS}, Bottom artists: {NUM_BOTTOM_ARTISTS}, Random artists: {NUM_RANDOM_ARTISTS}"
     )
     print(f"  GPT Model: {GPT_MODEL}")
+    print(f"  GPT Reasoning Effort: {GPT_REASONING_EFFORT}")
     print(f"  GPT Temperature: {GPT_TEMPERATURE}")
     print(f"  GPT Max Tokens: {GPT_MAX_TOKENS}")
     print(f"  Recommendations to generate: {NUM_RECOMMENDATIONS}")
@@ -124,6 +126,7 @@ async def get_recommendations(playlist_url: str) -> dict:
         GPT_MODEL,
         GPT_TEMPERATURE,
         GPT_MAX_TOKENS,
+        GPT_REASONING_EFFORT,
     )
     print()
 

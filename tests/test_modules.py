@@ -96,7 +96,7 @@ class TestMainOrchestrator:
         """Test that configuration values are set"""
         from main import GPT_MODEL, NUM_RECOMMENDATIONS, SUBREDDIT_NAME
 
-        assert GPT_MODEL == "gpt-4o-mini"
+        assert GPT_MODEL == "gpt-6-luna"
         assert NUM_RECOMMENDATIONS == 5
         assert SUBREDDIT_NAME == "music"
 
