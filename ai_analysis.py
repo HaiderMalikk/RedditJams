@@ -127,14 +127,16 @@ def get_chatgpt_recommendations(
     print("CALLING CHATGPT API")
     print("=" * 80)
 
-    # Reasoning models (gpt-6-luna) reject max_tokens and need
-    # max_completion_tokens + reasoning_effort; legacy models reject
-    # reasoning_effort, so only send those when an effort is requested.
-    request_kwargs: Dict[str, Any] = {"temperature": temperature}
+    # Reasoning models need max_completion_tokens and reject temperature
+    # unless reasoning_effort is "none". Legacy models use max_tokens.
+    request_kwargs: Dict[str, Any] = {}
     if reasoning_effort is not None:
         request_kwargs["reasoning_effort"] = reasoning_effort
         request_kwargs["max_completion_tokens"] = max_tokens
+        if reasoning_effort == "none":
+            request_kwargs["temperature"] = temperature
     else:
+        request_kwargs["temperature"] = temperature
         request_kwargs["max_tokens"] = max_tokens
 
     try:
