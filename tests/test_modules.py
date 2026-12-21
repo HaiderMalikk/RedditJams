@@ -17,7 +17,11 @@ load_dotenv()
 
 # Import modules to test
 from spotify_api import initialize_spotify, get_playlist_id, search_spotify_song
-from ai_analysis import initialize_openai, format_data_for_chatgpt
+from ai_analysis import (
+    get_chatgpt_recommendations,
+    initialize_openai,
+    format_data_for_chatgpt,
+)
 import asyncio
 
 
@@ -74,6 +78,33 @@ class TestAIAnalysis:
         assert "Test Playlist" in prompt
         assert "Song 1" in prompt
         assert "JSON array" in prompt
+
+    def test_gpt6_reasoning_request_omits_temperature(self):
+        """GPT-6 reasoning requests reject temperature when effort is enabled."""
+        client = Mock()
+        client.chat.completions.create.return_value.choices = [
+            Mock(
+                message=Mock(
+                    content='[{"song": "Test Song", "artist": "Test Artist"}]'
+                )
+            )
+        ]
+
+        recommendations = get_chatgpt_recommendations(
+            client,
+            "Recommend a song.",
+            model="gpt-6-luna",
+            temperature=0.7,
+            max_tokens=500,
+            reasoning_effort="low",
+        )
+
+        request_kwargs = client.chat.completions.create.call_args.kwargs
+        assert recommendations == [{"song": "Test Song", "artist": "Test Artist"}]
+        assert request_kwargs["reasoning_effort"] == "low"
+        assert request_kwargs["max_completion_tokens"] == 500
+        assert "temperature" not in request_kwargs
+        assert "max_tokens" not in request_kwargs
 
 
 class TestRedditAPI:
