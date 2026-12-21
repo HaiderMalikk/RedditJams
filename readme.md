@@ -223,6 +223,7 @@ The API uses the following default configuration:
 | Random Artists | 2 | Number of random artists to analyze (total = 6) |
 | Recommendations | 5 | Number of songs to recommend |
 | GPT Model | `gpt-6-luna` | AI model for analysis |
+| GPT Reasoning Effort | `low` | Reasoning effort for GPT-6 Luna |
 | GPT Temperature | 0.7 | Creativity level (0-1) |
 
 ---

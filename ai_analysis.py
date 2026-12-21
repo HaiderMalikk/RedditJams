@@ -116,7 +116,7 @@ def get_chatgpt_recommendations(
         model: GPT model to use
         temperature: Temperature parameter for generation
         max_tokens: Maximum tokens for response
-        reasoning_effort: Reasoning effort for reasoning models (e.g. "none"
+        reasoning_effort: Reasoning effort for reasoning models (e.g. "low"
             for gpt-6-luna); omitted from the request when None, since
             non-reasoning models reject the parameter
 
@@ -196,7 +196,7 @@ def analyze_and_recommend(
         model: GPT model to use
         temperature: Temperature parameter
         max_tokens: Maximum tokens for response
-        reasoning_effort: Reasoning effort for reasoning models (e.g. "none"
+        reasoning_effort: Reasoning effort for reasoning models (e.g. "low"
             for gpt-6-luna); omitted from the request when None
 
     Returns:

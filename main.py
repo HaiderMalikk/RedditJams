@@ -29,7 +29,7 @@ OPENAI_API_KEY: str | None = os.getenv("OPENAI_API_KEY")
 
 # GPT Model Configuration
 GPT_MODEL: str = "gpt-6-luna"  # model (gpt-4o-mini retires 14 Jan 2027)
-GPT_REASONING_EFFORT: str = "none"  # Luna reasons by default; "none" keeps cheapest, mini-like behaviour
+GPT_REASONING_EFFORT: str = "low"  # Luna reasoning effort
 GPT_TEMPERATURE: float = 0.7  # creativity level (thi is complicated curr 0.7 is working well but too high and you're not utilizing reddit data enough too low and you're trusting gpt too much)
 GPT_MAX_TOKENS: int = 500  # max tokens for response (500 should be sufficient for recommendations this is output length not input length)
 

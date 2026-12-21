@@ -94,9 +94,10 @@ class TestMainOrchestrator:
 
     def test_configuration_values(self):
         """Test that configuration values are set"""
-        from main import GPT_MODEL, NUM_RECOMMENDATIONS, SUBREDDIT_NAME
+        from main import GPT_MODEL, GPT_REASONING_EFFORT, NUM_RECOMMENDATIONS, SUBREDDIT_NAME
 
         assert GPT_MODEL == "gpt-6-luna"
+        assert GPT_REASONING_EFFORT == "low"
         assert NUM_RECOMMENDATIONS == 5
         assert SUBREDDIT_NAME == "music"
 
