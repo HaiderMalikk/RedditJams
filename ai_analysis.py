@@ -105,6 +105,7 @@ def get_chatgpt_recommendations(
     model: str = "gpt-4",
     temperature: float = 0.7,
     max_tokens: int = 500,
+    reasoning_effort: str | None = None,
 ) -> List[Dict[str, str]]:
     """
     Step 5: Get Recommendations from ChatGPT
@@ -115,6 +116,9 @@ def get_chatgpt_recommendations(
         model: GPT model to use
         temperature: Temperature parameter for generation
         max_tokens: Maximum tokens for response
+        reasoning_effort: Reasoning effort for reasoning models (e.g. "low"
+            for gpt-6-luna); omitted from the request when None, since
+            non-reasoning models reject the parameter
 
     Returns:
         list: List of song recommendations from ChatGPT
@@ -122,6 +126,16 @@ def get_chatgpt_recommendations(
     print("=" * 80)
     print("CALLING CHATGPT API")
     print("=" * 80)
+
+    # Reasoning models (gpt-6-luna) reject max_tokens and need
+    # max_completion_tokens + reasoning_effort; legacy models reject
+    # reasoning_effort, so only send those when an effort is requested.
+    request_kwargs: Dict[str, Any] = {"temperature": temperature}
+    if reasoning_effort is not None:
+        request_kwargs["reasoning_effort"] = reasoning_effort
+        request_kwargs["max_completion_tokens"] = max_tokens
+    else:
+        request_kwargs["max_tokens"] = max_tokens
 
     try:
         response = openai_client.chat.completions.create(
@@ -133,8 +147,7 @@ def get_chatgpt_recommendations(
                 },
                 {"role": "user", "content": chatgpt_prompt},
             ],
-            temperature=temperature,
-            max_tokens=max_tokens,
+            **request_kwargs,
         )
 
         gpt_response = response.choices[0].message.content
@@ -168,6 +181,7 @@ def analyze_and_recommend(
     model: str = "gpt-4",
     temperature: float = 0.7,
     max_tokens: int = 500,
+    reasoning_effort: str | None = None,
 ) -> List[Dict[str, str]]:
     """
     Combined Steps 4 & 5: Format data and get ChatGPT recommendations
@@ -182,6 +196,8 @@ def analyze_and_recommend(
         model: GPT model to use
         temperature: Temperature parameter
         max_tokens: Maximum tokens for response
+        reasoning_effort: Reasoning effort for reasoning models (e.g. "low"
+            for gpt-6-luna); omitted from the request when None
 
     Returns:
         list: List of song recommendations
@@ -193,7 +209,12 @@ def analyze_and_recommend(
 
     # Step 5: Get recommendations
     gpt_recommendations = get_chatgpt_recommendations(
-        openai_client, chatgpt_prompt, model, temperature, max_tokens
+        openai_client,
+        chatgpt_prompt,
+        model,
+        temperature,
+        max_tokens,
+        reasoning_effort,
     )
 
     return gpt_recommendations

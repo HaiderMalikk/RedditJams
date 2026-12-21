@@ -2,7 +2,7 @@
 
 # RedditJams - Music Recommendation APP
 
-**RedditJams** is an intelligent music recommendation system that analyzes your Spotify playlist, searches Reddit's music community for similar tastes, and uses GPT-4 to generate personalized song recommendations.
+**RedditJams** is an intelligent music recommendation system that analyzes your Spotify playlist, searches Reddit's music community for similar tastes, and uses GPT-6 Luna to generate personalized song recommendations.
 
 ---
 
@@ -12,7 +12,7 @@ Simply provide a **Spotify playlist URL**, and RedditJams will:
 
 1. **Analyze your playlist** - Extracts diverse tracks and artists (top, bottom, and random) for broader coverage
 2. **Search Reddit** - Finds music recommendation posts/threads from r/music community
-3. **AI Analysis** - Uses GPT-4 to analyze both your taste and Reddit recommendations
+3. **AI Analysis** - Uses GPT-6 Luna to analyze both your taste and Reddit recommendations
 4. **Return Results** - Delivers 5 personalized song recommendations with Spotify links
 
 ---
@@ -187,14 +187,14 @@ r/music is the optimal subreddit for music recommendations for several key reaso
 By using r/music, we guarantee broad coverage of all music tastes while maintaining fast, reliable API performance.
 
 #### **Step 3: AI-Powered Analysis**
-- Sends your playlist data + Reddit recommendations to **GPT-4**
-- GPT-4 analyzes patterns in your music taste
+- Sends your playlist data + Reddit recommendations to **GPT-6 Luna**
+- GPT-6 Luna analyzes patterns in your music taste
 - Considers community recommendations from Reddit
 - Generates **5 new song suggestions** (not in your original playlist) in order from most to least recomended
 - Returns songs as JSON: `[{"song": "Title", "artist": "Artist"}, ...]`
 
 #### **Step 4: Spotify Verification**
-- Searches Spotify for each GPT-4 recommendation
+- Searches Spotify for each GPT-6 Luna recommendation
 - Retrieves full track details (album art, preview URLs, popularity, etc.)
 - Ensures all recommendations are real, playable songs
 - Returns complete track information with direct Spotify links
@@ -222,7 +222,8 @@ The API uses the following default configuration:
 | Bottom Artists | 2 | Number of bottom artists to analyze |
 | Random Artists | 2 | Number of random artists to analyze (total = 6) |
 | Recommendations | 5 | Number of songs to recommend |
-| GPT Model | `gpt-4o-mini` | AI model for analysis |
+| GPT Model | `gpt-6-luna` | AI model for analysis |
+| GPT Reasoning Effort | `low` | Reasoning effort for GPT-6 Luna |
 | GPT Temperature | 0.7 | Creativity level (0-1) |
 
 ---
@@ -235,7 +236,7 @@ The API uses the following default configuration:
 
 **Multi-Source Analysis:** Combines your actual playlist data with community wisdom, providing recommendations that are both personalized AND discovery-oriented.
 
-**AI Understanding:** GPT-4 understands music context, genres, moods, and can identify nuanced patterns that simple collaborative filtering misses.
+**AI Understanding:** GPT-6 Luna understands music context, genres, moods, and can identify nuanced patterns that simple collaborative filtering misses.
 
 **Parallel Processing:** All 15 Reddit searches run simultaneously using async/await, making the API fast despite searching multiple queries.
 
@@ -282,7 +283,7 @@ Opens interactive Swagger UI documentation where you can test the API directly i
 3. Selects 6 diverse artists (top 2, bottom 2, random 2) for varied perspectives
 4. Searches Reddit for 15 different recommendation queries in parallel
 5. Finds 62+ Reddit posts with music recommendations
-6. GPT-4 analyzes all data and suggests 5 new songs
+6. GPT-6 Luna analyzes all data and suggests 5 new songs
 7. Verifies all songs exist on Spotify
 8. Returns complete track information with links
 
@@ -315,7 +316,7 @@ You get 5 personalized song recommendations you've never heard, based on your ta
 - **FastAPI** - High-performance async web framework
 - **AsyncPRAW** - Asynchronous Reddit API wrapper (parallel searches)
 - **Spotipy** - Spotify API integration
-- **OpenAI GPT-4** - AI-powered recommendation analysis
+- **OpenAI GPT-6 Luna** - AI-powered recommendation analysis
 - **Python asyncio** - Concurrent processing for speed
 - **Vercel** - Deployment
 
