@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "RedditJams - Discover Music With Reddit",
     description:
       "Discover trending music and create Spotify playlists from your favorite Reddit communities.",
-    url: "https://redditjams.com",
+    url: "https://reddit-jams-website.vercel.app/",
     siteName: "RedditJams",
     type: "website",
     locale: "en_US",

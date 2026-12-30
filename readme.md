@@ -373,7 +373,7 @@ The API returns consistent error responses in the `error` field:
 
 **Built for music lovers who want to discover their next favorite song.**
 
-[View Website](https://redditjams.com)
+[View Website](https://reddit-jams-website.vercel.app/)
 
 [Licence](/licence)
 
